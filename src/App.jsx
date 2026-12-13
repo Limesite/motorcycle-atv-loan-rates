@@ -112,11 +112,13 @@ export default function App() {
                 <div className="col"><div className="main-value">{fmt(Math.round(card.monthly))}/mo</div><div className="sub-label">Est. payment</div></div>
                 <div className="col"><div className="main-value">{card.termYears} years</div><div className="sub-label">Term</div></div>
               </div>
+              <button className="btn-get-started">Get Started</button>
             </div>
             {i === CTA_INDEX && <div className="cta-inline" key="cta"><div className="cta-left"><div className="cta-icon">&#127949;</div><div><div className="cta-title">Ready to start your application?</div><div className="cta-sub">Our team will walk you through your options.</div></div></div><button className="btn-cta">Get a Motorcycle Loan Quote</button></div>}
           </>
         ))}
       </div>
+    </div>
       <div className="calculator">
         <h2>Payment Calculator</h2>
         <div className="calc-grid">
@@ -130,6 +132,6 @@ export default function App() {
         </div>
       </div>
       <div className="disclaimer">Rates shown are for qualified borrowers. Actual rate will vary based on creditworthiness, loan-to-value ratio, vehicle age, and other factors. All loans subject to credit approval. Rates subject to change without notice. Auto draft discount of 0.25% requires enrollment in automatic payments.</div>
-    </div></div>
+    </div>
   )
 }
