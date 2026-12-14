@@ -44,8 +44,14 @@ const SORT_OPTIONS = [
 function calcMonthly(p, r, m) { if (r === 0 || m === 0) return 0; const mr = r / 100 / 12; return (p * mr * Math.pow(1 + mr, m)) / (Math.pow(1 + mr, m) - 1) }
 function fmt(n) { return n.toLocaleString('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 0 }) }
 
+const VEHICLE_CATEGORIES = [
+  { key: 'motorcycle', label: 'Motorcycle', icon: '🏍️' },
+  { key: 'atv', label: 'ATV', icon: '🏎️' },
+]
+
 export default function App() {
   const [loanType, setLoanType] = useState('new')
+  const [vehicleCategory, setVehicleCategory] = useState('motorcycle')
   const [vehicleValue, setVehicleValue] = useState(15000)
   const [downPayment, setDownPayment] = useState(3000)
   const [creditScore, setCreditScore] = useState(740)
@@ -111,6 +117,10 @@ export default function App() {
         <h1>Motorcycle &amp; ATV loan rates today</h1>
         <div className="reviews"><div className="reviews-label">REVIEWS</div><div className="reviews-score"><span className="number">4.8</span><span className="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span className="count">(23,311 reviews)</span></div></div>
       </div>
+      <div className="section-label">Vehicle Category</div>
+      <div className="pill-toggle category-toggle">
+        {VEHICLE_CATEGORIES.map(c => (<button key={c.key} className={vehicleCategory === c.key ? 'active' : ''} onClick={() => setVehicleCategory(c.key)}><span className="cat-icon">{c.icon}</span> {c.label}</button>))}
+      </div>
       <div className="section-label">Vehicle Type</div>
       <div className="pill-toggle">
         {['new', 'used', 'refinance'].map(t => (<button key={t} className={loanType === t ? 'active' : ''} onClick={() => setLoanType(t)}>{t.charAt(0).toUpperCase() + t.slice(1)}</button>))}
@@ -130,12 +140,12 @@ export default function App() {
         <div className="term-filter"><span className="term-label">Loan term:</span><div className="term-pills"><button className={termFilter === 'all' ? 'active' : ''} onClick={() => setTermFilter('all')}>All</button>{allTerms.map(t => (<button key={t} className={termFilter === String(t) ? 'active' : ''} onClick={() => setTermFilter(String(t))}>{t} Year</button>))}</div></div>
         <div className="sort-by"><span className="sort-label">Sort By</span><select value={sortBy} onChange={e => setSortBy(e.target.value)}>{SORT_OPTIONS.map(s => <option key={s.value} value={s.value}>{s.label}</option>)}</select></div>
       </div>
-      <div className="summary">You are viewing {typeFilter === 'all' ? 'new & used' : typeFilter} motorcycle/ATV rates for a {fmt(applied.vehicleValue)} vehicle &middot; {fmt(aLoanAmount)} loan amount &middot; {aCreditLabel} credit{applied.autoDraft && ' · Auto Draft applied'}</div>
+      <div className="summary">You are viewing {typeFilter === 'all' ? 'new & used' : typeFilter} {VEHICLE_CATEGORIES.find(c => c.key === vehicleCategory)?.label.toLowerCase()} rates for a {fmt(applied.vehicleValue)} vehicle &middot; {fmt(aLoanAmount)} loan amount &middot; {aCreditLabel} credit{applied.autoDraft && ' · Auto Draft applied'}</div>
       <div className="rate-rows">
         {rateCards.slice(0, 7).map((card, i) => (
           <>
             <div className="rate-row" key={card.type + '-' + card.termMonths}>
-              <div className={`badge-col ${card.type === 'new' ? 'new-badge' : 'used-badge'}`}>{card.type === 'new' ? 'NEW' : 'USED'}</div>
+              <div className={`badge-col ${card.type === 'new' ? 'new-badge' : 'used-badge'}`}>{card.type === 'new' ? 'NEW' : 'USED'}{' '}{VEHICLE_CATEGORIES.find(c => c.key === vehicleCategory)?.label.toUpperCase()}</div>
               <div className="row-content">
                 <div className="col"><div className="main-value">{card.rate.toFixed(2)}% / {card.apr.toFixed(2)}%</div><div className="sub-label">Rate/APR</div></div>
                 <div className="col"><div className="main-value">{fmt(aLoanAmount)}</div><div className="sub-label">Loan amount</div></div>
@@ -144,7 +154,7 @@ export default function App() {
               </div>
               <button className="btn-get-started">Get Started</button>
             </div>
-            {i === CTA_INDEX && <div className="cta-inline" key="cta"><div className="cta-left"><div className="cta-icon">&#127949;</div><div><div className="cta-title">Ready to start your application?</div><div className="cta-sub">Our team will walk you through your options.</div></div></div><button className="btn-cta">Get a Motorcycle Loan Quote</button></div>}
+            {i === CTA_INDEX && <div className="cta-inline" key="cta"><div className="cta-left"><div className="cta-icon">&#127949;</div><div><div className="cta-title">Ready to start your application?</div><div className="cta-sub">Our team will walk you through your options.</div></div></div><button className="btn-cta">Get a {VEHICLE_CATEGORIES.find(c => c.key === vehicleCategory)?.label} Loan Quote</button></div>}
           </>
         ))}
       </div>
