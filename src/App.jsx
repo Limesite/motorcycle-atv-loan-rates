@@ -82,7 +82,7 @@ export default function App() {
   const aCreditAdj = getCreditAdj(applied.creditScore)
   const aDraftDiscount = applied.autoDraft ? 0.25 : 0
   const aCreditLabel = getCreditLabel(applied.creditScore)
-  const allTerms = [...new Set(BASE_RATES.map(r => r.termYears))]
+  const allTerms = [...new Set(BASE_RATES.map(r => r.termYears))].filter(t => t <= 6)
 
   const rateCards = useMemo(() => {
     let cards = []
