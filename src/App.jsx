@@ -141,7 +141,7 @@ export default function App() {
         {rateCards.slice(0, 7).map((card, i) => (
           <>
             <div className="rate-row" key={card.type + '-' + card.termMonths}>
-              <div className={`badge-col ${card.type === 'new' ? 'new-badge' : 'used-badge'}`}>{VEHICLE_CATEGORIES.find(c => c.key === vehicleCategory)?.abbr} {card.type === 'new' ? 'New' : 'Used'}</div>
+              <div className={`badge-col ${card.type === 'new' ? 'new-badge' : 'used-badge'}`}>{card.type === 'new' ? 'NEW' : 'USED'} {VEHICLE_CATEGORIES.find(c => c.key === vehicleCategory)?.abbr}</div>
               <div className="row-content">
                 <div className="col"><div className="main-value">{card.rate.toFixed(2)}% / {card.apr.toFixed(2)}%</div><div className="sub-label">Rate/APR</div></div>
                 <div className="col"><div className="main-value">{fmt(aLoanAmount)}</div><div className="sub-label">Loan amount</div></div>
